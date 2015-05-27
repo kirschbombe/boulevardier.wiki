@@ -68,28 +68,26 @@ This repository uses [Karma](https://karma-runner.github.io/)/[Mocha](http://moc
 The `karma` command refers to the configuration specified in the `mapsandtexts/karma.conf.js` file for determining which browsers to use during the test run. The unit test specifications are located under `mapsandtexts/test/spec`.
 
 ##Build and deployment
-Building a deployment version of the application may be done using the `Gulpfile.js` script in the root directory of the project. 
+Building a deployment version of the application may be done using the `gulp` tool, which is installed during `npm install`, along with the `Gulpfile.js` script in the root directory of the project. 
 
-###Gulp and dependencies
-Gulp is a command-line tool available via the NodeJS package manager, so NodeJS must be installed on your machine. See the [NodeJS download page](https://nodejs.org/download/) for installation instructions for your operating system.
-
-To install Gulp in the Maps and Texts dev directory,  run the following command:
-
-```
- $ npm install --save-dev gulp
-```
-This will add a `node_modules` subdirectory to your Maps and Texts dev directory. At version 0.1.0, the following Gulpfile dependencies must be satisfied before build tasks will run successfully: gulp-jshint, gulp-less, gulp-minify-css, gulp-concat, gulp-uglify, del, gulp-yuicompressor, gulp-livereload. They may be installed with the same command used for `gulp`. The command ```npm install --save-dev``` will install all dependencies listed in the file "package.json".
-
-###Tasks
-The Gulpfile.js file defines a number of tasks which may be useful during development, including:
+The `Gulpfile.js` file defines a number of tasks which may be useful during development, including:
 
  * watching LESS files for changes, triggering a rebuild of the project CSS file
  * combining and minifying JS files
  * running JSHint on project Javascript files
  * producing a deployment version of the application
 
-To run a task, for example, the deployment task, indicate the name of the task at the command line:
+The build task, which is used to generate the `dist/` directory in the master branch is produced with the following command:
 
 ```
- $ gulp build
+~/dev/mapsandtexts/ $ rm -rf dist/; gulp build
 ```
+
+Once a feature branch has been merged into master and a new dist/ directory is generated, the `dist` branch should have the updated master branch merged into it. That may be done using the following commands:
+
+```
+~/dev/mapsandtexts/ $ git checkout -b dist origin/dist
+~/dev/mapsandtexts/ $ git git merge -s recursive -X subtree=dist master
+```
+
+The additional merge parameters allow the `dist` branch to have a directory layout that does not include development resources. As this merge involves currently involves some manual cleanup, it has not been added as a post-commit hook for master, but the intention is to add this functionality in the future.
