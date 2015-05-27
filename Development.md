@@ -65,7 +65,7 @@ This repository uses [Karma](https://karma-runner.github.io/)/[Mocha](http://moc
 ~/dev/mapsandtexts/ $ ./node_modules/karma/bin/karma start --single-run
 ```
 
-The `karma` command refers to the configuration specified in the `mapsandtexts/karma.conf.js` file for determining which browsers to use during the test run.
+The `karma` command refers to the configuration specified in the `mapsandtexts/karma.conf.js` file for determining which browsers to use during the test run. The unit test specifications are located under `mapsandtexts/test/spec`.
 
 ##Build and deployment
 Building a deployment version of the application may be done using the `Gulpfile.js` script in the root directory of the project. 
