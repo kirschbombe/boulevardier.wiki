@@ -87,7 +87,7 @@ Once a feature branch has been merged into master and a new dist/ directory is g
 
 ```
 ~/dev/mapsandtexts/ $ git checkout -b dist origin/dist
-~/dev/mapsandtexts/ $ git git merge -s recursive -X subtree=dist master
+~/dev/mapsandtexts/ $ git merge -s recursive -X subtree=dist master
 ```
 
 The additional merge parameters allow the `dist` branch to have a directory layout that does not include development resources. As this merge involves currently involves some manual cleanup, it has not been added as a post-commit hook for master, but the intention is to add this functionality in the future.
