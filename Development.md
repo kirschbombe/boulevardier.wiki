@@ -55,7 +55,17 @@ Static HTML partials are used whenever there is no need to condition content on 
 Javascript and XSLT templates are used whenever content is generated from a varying source, for example, when displaying the content for an article or for an item in a menu. Given that the underlying source of site content is primarily TEI-encoded documents, dynamic content tends to use both Javascript and XSLT templates. For example, the dropdown menu displaying on a page has fixed, "outer" content corresponding to the markup for any menu handlable by the application's CSS stylesheets. This fixed content exists in an ERB-style content with a single "items" parameter (see partials/menu.html). The items themselves are generated using an XSLT stylesheet (script/xsl/article-menu.xsl), which transforms an article into an `<li>` item that can represent it in a menu.
 
 ##Testing
-[to be completed]
+Refer to [TravisCI](https://travis-ci.org/rnathanday/mapsandtexts) for the current test status of a development fork of the mapsandtexts repo.
+
+This repository uses [Karma](https://karma-runner.github.io/)/[Mocha](http://mochajs.org/)/[Chai](http://chaijs.com/) for unit testing the models of the Backbone application. The tests may be run locally once `npm` and `bower` components have been installed:
+
+```
+~/dev/mapsandtexts/ $ npm install
+~/dev/mapsandtexts/ $ bower install
+~/dev/mapsandtexts/ $ ./node_modules/karma/bin/karma start --single-run
+```
+
+The `karma` command refers to the configuration specified in the `mapsandtexts/karma.conf.js` file for determining which browsers to use during the test run.
 
 ##Build and deployment
 Building a deployment version of the application may be done using the `Gulpfile.js` script in the root directory of the project. 
