@@ -86,8 +86,8 @@ The build task, which is used to generate the `dist/` directory in the master br
 Once a feature branch has been merged into master and a new dist/ directory is generated, the `dist` branch should have the updated master branch merged into it. That may be done using the following commands:
 
 ```
-~/dev/mapsandtexts/ $ git checkout -b dist origin/dist
-~/dev/mapsandtexts/ $ git merge -s recursive -X subtree=dist master
+~/dev/mapsandtexts/ $ git checkout dist
+~/dev/mapsandtexts/ $ git merge -s recursive -X subtree=dist master -X theirs
 ```
 
 The additional merge parameters allow the `dist` branch to have a directory layout that does not include development resources. As this merge currently requires some manual cleanup, it has not been added as a post-commit hook for master, but the intention is to add this functionality in the future.
