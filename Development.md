@@ -81,6 +81,7 @@ The build task, which is used to generate the `dist/` directory in the master br
 
 ```
 ~/dev/mapsandtexts/ $ rm -rf dist/; gulp build
+~/dev/mapsandtexts/ $ git commit dist/ -m"..."
 ```
 
 Once a feature branch has been merged into master and a new dist/ directory is generated, the `dist` branch should have the updated master branch merged into it. That may be done using the following commands:
