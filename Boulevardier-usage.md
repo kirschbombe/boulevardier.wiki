@@ -1,8 +1,8 @@
-Maps and Texts is an application for publishing TEI-encoded literary documents with associated geographic data to the web. The [Literary Paris](http://kirschbombe.github.io/literaryparis/) page uses it to publish content from the PSU course of the same name, and its [gh-pages](https://github.com/kirschbombe/literaryparis/tree/gh-pages) branch may be consulted for M&T usage and site configuration.
+**Boulevardier** is an application for publishing TEI-encoded literary documents with associated geographic data to the web. The [Literary Paris](http://kirschbombe.github.io/literaryparis/) page uses it to publish content from the PSU course of the same name, and its [gh-pages](https://github.com/kirschbombe/literaryparis/tree/gh-pages) branch may be consulted for M&T usage and site configuration.
 
 ##Setup
 
-To use Maps and Texts for your content, visit the project [release page](https://github.com/kirschbombe/mapsandtexts/releases/tag/0.1.0) to download the current release version of the application. The release contains minified versions of the application resources and sample content, but requires some configuration to make your content available.
+To use Boulevardier for your content, visit the project [release page](https://github.com/kirschbombe/boulevardier/releases/tag/0.1.0) to download the current release version of the application. The release contains minified versions of the application resources and sample content, but requires some configuration to make your content available.
 
 Once on your local machine and uncompressed, the M&T release should successfully present the example content. If not, confirm that:
 
@@ -88,7 +88,7 @@ The dropdown menu for the site is configured as a list of items in the site conf
        "href"    : "",
        "partial" : "partials/menu/page.html"     },
 ```
-Each of these items, having item type "page" or "menu", correspond to a label/href pair to be reachable by the application. Note that the "href" value is taken to be a page fragment and not a full URL. For example, the href value "about" would result in the menu item causing a load of "http://localhost/mapsandtexts/index.html#about".
+Each of these items, having item type "page" or "menu", correspond to a label/href pair to be reachable by the application. Note that the "href" value is taken to be a page fragment and not a full URL. For example, the href value "about" would result in the menu item causing a load of "http://localhost/boulevardier/index.html#about".
 
 ## Development
-To modify or extend Maps and Texts, please refer to this wiki page: [Maps and Text development](https://github.com/kirschbombe/mapsandtexts/wiki/developing).
+To modify or extend Boulevardier, please refer to this wiki page: [Boulevardier development](https://github.com/kirschbombe/boulevardier/wiki/developing).
