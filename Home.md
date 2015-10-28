@@ -1,1 +1,1 @@
-Welcome to the mapsandtexts wiki!
+Welcome to the boulevardier wiki!
