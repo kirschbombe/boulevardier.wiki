@@ -1,4 +1,4 @@
-Maps and Texts is a front-end-only application that presents TEI-encoded content and other pages delivered by your webserver in an interactive user interface. The application relies on the following libraries and tools:
+**Boulevardier** is a front-end-only application that presents TEI-encoded content and other pages delivered by your webserver in an interactive user interface. The application relies on the following libraries and tools:
 
  * [Backbone](http://backbonejs.org/): MVC application framework
  * [Bootstrap](http://getbootstrap.com/): front-end framework for menu widget and CSS layout
@@ -10,15 +10,15 @@ Maps and Texts is a front-end-only application that presents TEI-encoded content
  * [Slidesjs](http://slidesjs.com/): image display and navigation
  * [Underscore](http://underscorejs.org/): functional utilities
 
-at the versions indicated in the [main.js](https://github.com/kirschbombe/mapsandtexts/blob/master/app/js/main.js) and [index.html](https://github.com/kirschbombe/mapsandtexts/blob/master/index.html) files for the project.
+at the versions indicated in the [main.js](https://github.com/kirschbombe/boulevardier/blob/master/app/js/main.js) and [index.html](https://github.com/kirschbombe/boulevardier/blob/master/index.html) files for the project.
 
-Refer to the [usage page](https://github.com/kirschbombe/mapsandtexts/wiki/Maps-and-Texts-usage) for information on using the application with your content.
+Refer to the [usage page](https://github.com/kirschbombe/boulevardier/wiki/Boulevardier-usage) for information on using the application with your content.
 
 ##Application architecture
 
-The Maps and Texts application is structured largely following [Backbone's approach to MVC](http://backbonejs.org/#FAQ-mvc), which tends to combine the V/C into a single entity. Since most changes to application state are driven by user's triggering of DOM events, and the sources/targets of those events are tied to view classes, the application views often serve as the instigators of state change.
+The Boulevardier application is structured largely following [Backbone's approach to MVC](http://backbonejs.org/#FAQ-mvc), which tends to combine the V/C into a single entity. Since most changes to application state are driven by user's triggering of DOM events, and the sources/targets of those events are tied to view classes, the application views often serve as the instigators of state change.
 
-Views in the application correspond to the following to the following roles:
+Views in the application correspond to the following roles:
 
  * app: global display state, e.g., browser window resizing
  * article: display of the content of a single TEI document
@@ -60,12 +60,12 @@ Refer to [TravisCI](https://travis-ci.org/rnathanday/mapsandtexts) for the curre
 This repository uses [Karma](https://karma-runner.github.io/)/[Mocha](http://mochajs.org/)/[Chai](http://chaijs.com/) for unit testing the models of the Backbone application. The tests may be run locally once `npm` and `bower` components have been installed:
 
 ```
-~/dev/mapsandtexts/ $ npm install
-~/dev/mapsandtexts/ $ bower install
-~/dev/mapsandtexts/ $ ./node_modules/karma/bin/karma start --single-run
+~/dev/boulevardier/ $ npm install
+~/dev/boulevardier/ $ bower install
+~/dev/boulevardier/ $ ./node_modules/karma/bin/karma start --single-run
 ```
 
-The `karma` command refers to the configuration specified in the `mapsandtexts/karma.conf.js` file for determining which browsers to use during the test run. The unit test specifications are located under `mapsandtexts/test/spec`.
+The `karma` command refers to the configuration specified in the `boulevardier/karma.conf.js` file for determining which browsers to use during the test run. The unit test specifications are located under `boulevardier/test/spec`.
 
 ##Build and deployment
 Building a deployment version of the application may be done using the `gulp` tool, which is installed during `npm install`, along with the `Gulpfile.js` script in the root directory of the project. 
@@ -80,15 +80,15 @@ The `Gulpfile.js` file defines a number of tasks which may be useful during deve
 The build task, which is used to generate the `dist/` directory in the master branch is produced with the following command:
 
 ```
-~/dev/mapsandtexts/ $ rm -rf dist/; gulp build
-~/dev/mapsandtexts/ $ git commit dist/ -m"..."
+~/dev/boulevardier/ $ rm -rf dist/; gulp build
+~/dev/boulevardier/ $ git commit dist/ -m"..."
 ```
 
 Once a feature branch has been merged into master and a new dist/ directory is generated, the `dist` branch should have the updated master branch merged into it. That may be done using the following commands:
 
 ```
-~/dev/mapsandtexts/ $ git checkout dist
-~/dev/mapsandtexts/ $ git merge -s recursive -X subtree=dist master -X theirs
+~/dev/boulevardier/ $ git checkout dist
+~/dev/boulevardier/ $ git merge -s recursive -X subtree=dist master -X theirs
 ```
 
 The additional merge parameters allow the `dist` branch to have a directory layout that does not include development resources. As this merge currently requires some manual cleanup, it has not been added as a post-commit hook for master, but the intention is to add this functionality in the future.
