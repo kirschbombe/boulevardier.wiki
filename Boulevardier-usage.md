@@ -46,8 +46,10 @@ The map for the site, `config/map.json`, has a configuration file with a number 
 
  * `tileLayer.url`: the parameterized URL provided by your map service
  * `tileLayer.opts.attribution`: any attribution statement you would like to have added to the map
- * `view.lat`, `view.lng`, `view.zoom`: the starting latitude, longitude, and zoom level of your map
+ * `view.lat`, `view.lng`, `view.zoom`: the starting latitude, longitude, and zoom level of your map (optional)
  * `icon.iconUrl`: the location of your map marker icon, relative to the index.html file
+
+If values for `view` are not provided, the map will be automatically configured to display available markers.
 
 In addition to updating these values, any other map parameter may be adjusted in the file. The parameters are provided to the Leaflet map constructor as follows:
 
