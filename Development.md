@@ -68,7 +68,12 @@ This repository uses [Karma](https://karma-runner.github.io/)/[Mocha](http://moc
 The `karma` command refers to the configuration specified in the `boulevardier/karma.conf.js` file for determining which browsers to use during the test run. The unit test specifications are located under `boulevardier/test/spec`.
 
 ##Build and deployment
-Building a deployment version of the application may be done using the `gulp` tool, which is installed during `npm install`, along with the `Gulpfile.js` script in the root directory of the project. 
+Building a deployment version of the application may be done using the `gulp` tool, which is listed as a project dependency in `package.json`:
+
+```
+~/dev $ git clone git@github.com:kirschbombe/boulevardier.git && cd boulevardier/
+~/dev/boulevardier/ $ npm install
+```
 
 The `Gulpfile.js` file defines a number of tasks which may be useful during development, including:
 
@@ -87,7 +92,7 @@ The build task, which is used to generate the `dist/` directory in the master br
 Once a feature branch has been merged into master and a new dist/ directory is generated, the `dist` branch should have the updated master branch merged into it. That may be done using the following commands:
 
 ```
-~/dev/boulevardier/ $ git checkout dist
+~/dev/boulevardier/ $ git checkout --track origin/dist
 ~/dev/boulevardier/ $ git merge -s recursive -X subtree=dist master -X theirs
 ```
 
